@@ -25,6 +25,34 @@ interface AboutCompanyPageProps {
   onOpenQuote: (preselectedDivision?: ServiceDivision) => void;
 }
 
+const TIMELINE_EVENTS = [
+  {
+    year: '2011',
+    title: 'Company Established',
+    desc: 'Established in Muscat as Al-Dhafer Trading & Construction Est.',
+  },
+  {
+    year: '2018',
+    title: 'Al Maha Petroleum Partnership',
+    desc: 'Started specialized 3D laser tank calibration services for Al Maha Petroleum.',
+  },
+  {
+    year: '2020',
+    title: 'Shell Oman & OOMCO Contracts',
+    desc: 'Secured major tank calibration contracts with Shell Oman and Oman Oil (OOMCO).',
+  },
+  {
+    year: '2023',
+    title: 'Re-registered as Al-Dhafer International',
+    desc: 'Re-registered under its new name, Al-Dhafer International for Investment & Development LLC.',
+  },
+  {
+    year: '2026',
+    title: 'Regional EPC & Major Renewals',
+    desc: 'Expanded into industrial EPC with the Dynea Glaze Powder Factory in Pakistan, and a new OOMCO calibration contract (2026–2028).',
+  },
+];
+
 export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
   onNavigate,
   onOpenQuote,
@@ -36,23 +64,21 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
         <div className="relative max-w-[1340px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#1E5A96]">
-                <span aria-hidden="true" className="w-1.5 h-1.5 bg-[#B8292F]" />
-                Corporate Profile · Muscat, Sultanate of Oman
+              <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
+                <span aria-hidden="true" className="w-1.5 h-1.5 bg-[#B91C1C]" />
+                Corporate Profile · Muscat, Sultanate of Oman · Since 2011
               </p>
               <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight text-[#1F2933] text-balance">
                 Al-Dhafer International for Investment &amp; Development LLC
               </h1>
               <p className="mt-4 text-base text-[#4B5563] leading-relaxed max-w-2xl">
-                Muscat-based engineering firm uniting ATEX 3D laser tank calibration and ATG
-                systems with water resources engineering, feasibility advisory, and AI digital
-                platforms across Oman and the GCC.
+                Established in 2011 as Al-Dhafer Trading &amp; Construction Est. and re-registered in 2023 under our current name, we provide multidisciplinary engineering, ATEX 3D laser tank calibration, ATG systems, water resources, and turnkey EPC across Oman, the GCC and Pakistan.
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <button
                   type="button"
                   onClick={() => onOpenQuote('tank-calibration')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#1E5A96] hover:bg-[#154372] text-white rounded-md shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#0F3D68] hover:bg-[#165B9C] text-white rounded-md shadow-xs transition-colors cursor-pointer"
                 >
                   Request Corporate Proposal
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -60,7 +86,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('tank-calibration', '3d-laser-scanning')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white border border-[#E2E8F0] text-[#1F2933] hover:border-[#1E5A96] hover:text-[#1E5A96] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white border border-[#E2E8F0] text-[#1F2933] hover:border-[#0F3D68] hover:text-[#0F3D68] rounded-md transition-colors cursor-pointer"
                 >
                   Inspect 3DLS Field Gallery
                 </button>
@@ -70,10 +96,10 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
             <div className="lg:col-span-5">
               <div className="bg-white border border-[#E2E8F0] rounded-lg shadow-sm p-6 sm:p-7 space-y-5">
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
-                  <span className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#1E5A96]">
+                  <span className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#0F3D68]">
                     Corporate Credentials
                   </span>
-                  <ShieldCheck className="w-5 h-5 text-[#1E5A96]" aria-hidden="true" />
+                  <ShieldCheck className="w-5 h-5 text-[#0F3D68]" aria-hidden="true" />
                 </div>
                 <dl className="grid grid-cols-2 gap-4 text-sm">
                   <div>
@@ -84,17 +110,17 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                   </div>
                   <div>
                     <dt className="text-xs text-[#4B5563]">Calibrated Fleet</dt>
-                    <dd className="mt-1 font-[family-name:var(--font-mono)] font-semibold text-[#B8292F]">
+                    <dd className="mt-1 font-[family-name:var(--font-mono)] font-semibold text-[#B91C1C]">
                       1,000+ Fuel Tanks
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#4B5563]">Civil &amp; JV Partner</dt>
+                    <dt className="text-xs text-[#4B5563]">Civil &amp; EPC Partner</dt>
                     <dd className="mt-1 font-semibold text-[#1F2933]">Blue Horizon International Group</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#4B5563]">Regional Presence</dt>
-                    <dd className="mt-1 font-semibold text-[#1F2933]">Oman &amp; Saudi Arabia</dd>
+                    <dt className="text-xs text-[#4B5563]">Operations Footprint</dt>
+                    <dd className="mt-1 font-semibold text-[#1F2933]">Oman, GCC &amp; Pakistan</dd>
                   </div>
                 </dl>
                 <p className="text-xs text-[#4B5563] leading-relaxed pt-2 border-t border-[#E2E8F0]">
@@ -107,15 +133,123 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
         </div>
       </section>
 
+      {/* Our Story Timeline Section */}
+      <section
+        id="our-story"
+        aria-labelledby="our-story-heading"
+        className="py-16 lg:py-20 bg-white border-b border-[#E2E8F0]"
+      >
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-10">
+          <div className="max-w-2xl mb-12">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
+              Milestones &amp; History
+            </p>
+            <h2
+              id="our-story-heading"
+              className="mt-2 font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-[#1F2933]"
+            >
+              Our Story
+            </h2>
+            <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
+              From our founding in Muscat in 2011 to regional expansion across Oman, the GCC and Pakistan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+            {TIMELINE_EVENTS.map((item, idx) => (
+              <div
+                key={item.year}
+                className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-5 relative flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block px-2.5 py-1 rounded bg-[#0F3D68] text-white font-[family-name:var(--font-mono)] text-xs font-bold mb-3">
+                    {item.year}
+                  </span>
+                  <h3 className="font-[family-name:var(--font-display)] text-sm font-bold text-[#1F2933]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs text-[#4B5563] leading-relaxed">{item.desc}</p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-[#E2E8F0] text-[11px] font-[family-name:var(--font-mono)] text-[#0F3D68]">
+                  Phase 0{idx + 1}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Group & Partnerships Section */}
+      <section
+        id="joint-ventures"
+        aria-labelledby="group-partnerships-heading"
+        className="py-16 lg:py-20 bg-[#F6F9FC] border-b border-[#E2E8F0]"
+      >
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-10">
+          <div className="max-w-2xl mb-12">
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
+              Strategic Alliances
+            </p>
+            <h2
+              id="group-partnerships-heading"
+              className="mt-2 font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-[#1F2933]"
+            >
+              Our Group &amp; Partnerships
+            </h2>
+            <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
+              Collaborative joint ventures and specialized operating divisions powering our multidisciplinary engineering and trading capabilities.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm">
+              <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933]">
+                Blue Horizon International Group JV
+              </h3>
+              <p className="mt-2.5 text-xs text-[#4B5563] leading-relaxed">
+                Strategic joint venture delivering residential, commercial and industrial buildings; water pipelines, drainage networks, and modular water treatment plant EPC across Oman and the GCC.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm">
+              <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933]">
+                SahraKav JV (Geophysics &amp; Mining)
+              </h3>
+              <p className="mt-2.5 text-xs text-[#4B5563] leading-relaxed">
+                Specialized joint venture offering advanced magnetotelluric (MT), electrical resistivity, and geophysical surveys alongside mineral and groundwater exploration.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm">
+              <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933]">
+                Regional Operations (Oman, GCC &amp; Pakistan)
+              </h3>
+              <p className="mt-2.5 text-xs text-[#4B5563] leading-relaxed">
+                Established project execution centers in Muscat (Oman), Saudi Arabia, and Pakistan—managing field metrology, industrial plants, and infrastructure.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm">
+              <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933]">
+                Commodity &amp; Metrology Trading
+              </h3>
+              <p className="mt-2.5 text-xs text-[#4B5563] leading-relaxed">
+                International supply of ProGauge ATG hardware, EN590 diesel, bitumen, base oils, petrochemicals, and agricultural bulk commodities under standard commercial terms.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Executive Leadership & Key Engineering Personnel */}
       <section
         id="company-leadership"
         aria-labelledby="about-leadership-heading"
-        className="py-16 lg:py-20 bg-transparent border-b border-[#E2E8F0]"
+        className="py-16 lg:py-20 bg-white border-b border-[#E2E8F0]"
       >
         <div className="max-w-[1340px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#1E5A96]">
+            <div className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
               <Users className="w-4 h-4" aria-hidden="true" />
               Executive &amp; Technical Leadership
             </div>
@@ -135,7 +269,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
             {TEAM_LEADERSHIP.map((member) => (
               <article
                 key={member.name}
-                className="bg-white border border-[#E2E8F0] rounded-lg p-6 flex flex-col justify-between"
+                className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3.5 pb-4 border-b border-[#E2E8F0]">
@@ -148,7 +282,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-wider text-[#1E5A96] leading-snug">
+                      <p className="font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-wider text-[#0F3D68] leading-snug">
                         {member.role}
                       </p>
                       <h3 className="mt-1 font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933] leading-snug">
@@ -170,7 +304,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                         className="flex items-start gap-2.5 text-xs text-[#1F2933] leading-relaxed"
                       >
                         <CheckCircle2
-                          className="w-4 h-4 text-[#1E5A96] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#0F3D68] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -196,7 +330,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#1E5A96]">
+                <div className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
                   <Cpu className="w-4 h-4" aria-hidden="true" />
                   Products &amp; Integrated Solutions
                 </div>
@@ -227,7 +361,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate(prod.route, prod.sectionId)}
-                      className="text-xs font-semibold text-[#1E5A96] hover:text-[#154372] whitespace-nowrap shrink-0 cursor-pointer mt-0.5"
+                      className="text-xs font-semibold text-[#0F3D68] hover:text-[#165B9C] whitespace-nowrap shrink-0 cursor-pointer mt-0.5"
                     >
                       View &rarr;
                     </button>
@@ -245,7 +379,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                   className="w-full h-auto object-contain rounded"
                 />
                 <div className="pt-4 mt-4 border-t border-[#E2E8F0]">
-                  <p className="font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[#1E5A96]">
+                  <p className="font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[#0F3D68]">
                     DOVER FS ProGauge ATG Ecosystem
                   </p>
                   <h3 className="mt-1 font-[family-name:var(--font-display)] text-base font-bold text-[#1F2933]">
@@ -263,7 +397,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
           {/* 5-Stage Idea-to-Future Engineering Workflow */}
           <div className="mt-10 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-6 sm:p-8">
             <div className="max-w-3xl mb-5">
-              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#1E5A96]">
+              <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
                 From Concept to Field Resilience
               </p>
               <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#1F2933]">
@@ -289,14 +423,14 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
           <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-lg p-6 sm:p-8">
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
               <div>
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#1E5A96]">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#0F3D68]">
                   HSSE &amp; Equipment Compliance
                 </p>
                 <h2 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#1F2933]">
                   European ATEX Safety Certification (3D Laser Scanner)
                 </h2>
               </div>
-              <Award className="w-6 h-6 text-[#1E5A96] shrink-0" aria-hidden="true" />
+              <Award className="w-6 h-6 text-[#0F3D68] shrink-0" aria-hidden="true" />
             </div>
 
             <div className="mt-5 rounded-md border border-[#E2E8F0] bg-white p-3">
@@ -327,7 +461,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                 <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#1F2933]">
                   Trusted Regional Energy &amp; JV Partners
                 </h3>
-                <Building2 className="w-4 h-4 text-[#1E5A96]" aria-hidden="true" />
+                <Building2 className="w-4 h-4 text-[#0F3D68]" aria-hidden="true" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {CLIENT_PARTNERS.map((partner) => (
@@ -343,15 +477,15 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
             </div>
 
             <div className="bg-[#F1F5F9] border border-[#E2E8F0] text-[#1F2933] rounded-lg p-6 sm:p-7">
-              <div className="flex items-center gap-2 text-xs font-[family-name:var(--font-mono)] font-semibold uppercase tracking-wider text-[#1E5A96]">
-                <Layers className="w-4 h-4 text-[#B8292F]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-[family-name:var(--font-mono)] font-semibold uppercase tracking-wider text-[#0F3D68]">
+                <Layers className="w-4 h-4 text-[#B91C1C]" aria-hidden="true" />
                 Headquarters · Muscat, Oman
               </div>
               <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
                 Al Hail North St., Seeb, Muscat, Sultanate of Oman (Postal Code 121) · Email:{' '}
                 <a
                   href="mailto:info@aldhaferinternational.com"
-                  className="text-[#1E5A96] hover:text-[#154372] font-semibold underline"
+                  className="text-[#0F3D68] hover:text-[#165B9C] font-semibold underline"
                 >
                   info@aldhaferinternational.com
                 </a>{' '}
@@ -360,7 +494,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuote('civil-water')}
-                className="mt-5 w-full py-2.5 px-4 text-sm font-semibold bg-[#1E5A96] hover:bg-[#154372] text-white rounded-md transition-colors cursor-pointer"
+                className="mt-5 w-full py-2.5 px-4 text-sm font-semibold bg-[#0F3D68] hover:bg-[#165B9C] text-white rounded-md transition-colors cursor-pointer"
               >
                 Schedule Consultation with Our Team
               </button>

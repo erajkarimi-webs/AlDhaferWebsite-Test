@@ -167,6 +167,7 @@ export async function submitProposalToWeb3Forms(
     });
 
     const data = (await response.json()) as Web3FormsResponse;
+    console.log('Web3Forms proposal response:', data);
     if (response.ok && data.success) {
       return {
         success: true,
@@ -209,6 +210,7 @@ export async function submitCallbackToWeb3Forms(
     });
 
     const data = (await response.json()) as Web3FormsResponse;
+    console.log('Web3Forms callback response:', data);
     if (response.ok && data.success) {
       return {
         success: true,

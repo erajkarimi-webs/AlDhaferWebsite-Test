@@ -11,119 +11,136 @@ interface NavbarProps {
 
 type DropdownKey = 'company' | 'products' | 'services' | 'projects' | null;
 
-const COMPANY_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string }[] = [
+const COMPANY_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string; href: string }[] = [
   {
     label: 'Who We Are',
     sub: 'Muscat HQ, Oman & GCC footprint, mission & HSSE compliance',
     route: 'about',
+    href: '#about',
   },
   {
     label: 'Our People',
     sub: 'Executive leadership & certified field engineering team',
     route: 'about',
     sectionId: 'company-leadership',
+    href: '#about-leadership',
   },
   {
-    label: 'Joint Ventures & Partners',
+    label: 'Our Story & Timeline',
+    sub: 'Founded in 2011, re-registered in 2023 & regional expansion',
+    route: 'about',
+    sectionId: 'our-story',
+    href: '#about-story',
+  },
+  {
+    label: 'Joint Ventures & Partnerships',
     sub: 'Blue Horizon International Group & SahraKav geophysical JV',
     route: 'about',
     sectionId: 'joint-ventures',
+    href: '#about-partnerships',
   },
   {
     label: 'Clients & Track Record',
     sub: 'OOMCO, Al Maha, Shell Oman, Petrolat & regional EPC partners',
     route: 'about',
     sectionId: 'our-clients',
+    href: '#about-clients',
   },
 ];
 
-const PRODUCT_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string }[] = [
+const PRODUCT_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string; href: string }[] = [
   {
     label: 'Forecourt & Tank Equipment',
     sub: 'Wired & Wi-Fi ATGs, ultrasonic gauges, OPW nozzles & Wayne dispensers',
     route: 'products',
     sectionId: 'product-atg',
+    href: '#products-atg',
   },
   {
     label: 'Packaged Water & Treatment Systems',
     sub: 'Decentralized wastewater packages & modular solar reuse units',
     route: 'products',
     sectionId: 'product-wwtp',
+    href: '#products-wwtp',
   },
   {
     label: 'Software & Engineering WebApps',
     sub: 'TwinStream inventory digital twin, AquaCalc & custom platforms',
     route: 'products',
     sectionId: 'product-digital-twins',
+    href: '#products-digital',
   },
 ];
 
-const SERVICES_LEFT_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string }[] = [
+const SERVICES_CORE_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string; href: string }[] = [
   {
-    label: '3D Laser Tank Calibration (3DLS)',
+    label: '3D Laser Tank Calibration',
     sub: 'Underground & aboveground fuel tank calibration (99.95% accuracy, ATEX Zone 0)',
     route: 'tank-calibration',
     sectionId: '3d-laser-scanning',
+    href: '#service-calibration',
   },
   {
-    label: 'Pilot Studies & Industrial EPC',
-    sub: 'Pilot-to-EPC (glaze powder, coal-to-gas, petrochemical plants)',
-    route: 'advisory-trading',
-    sectionId: 'petrochemical-plants',
+    label: 'ATG Supply & Audits',
+    sub: 'ProGauge MagLink LX consoles, probes & wetstock reconciliation',
+    route: 'tank-calibration',
+    sectionId: 'atg-audits',
+    href: '#service-atg',
   },
   {
-    label: 'Water, Dams & Blue Horizon EPC',
-    sub: 'Pipelines, networks, treatment plants & dam resource design',
+    label: 'Water & Wastewater Engineering',
+    sub: 'Flood risk modeling, dams, hydrology & solar wastewater reuse',
     route: 'civil-water',
     sectionId: 'hydrological-modeling',
+    href: '#service-water',
   },
   {
-    label: 'Geophysics & Mining (SahraKav JV)',
-    sub: 'Magnetotelluric & geophysical surveys and mining exploration',
-    route: 'civil-water',
-    sectionId: 'geophysics-mining',
+    label: 'EPC Execution',
+    sub: 'Turnkey buildings, industrial plants, petrochemicals & glaze powder factories',
+    route: 'advisory-trading',
+    sectionId: 'petrochemical-plants',
+    href: '#service-epc',
   },
 ];
 
-const SERVICES_RIGHT_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string }[] = [
+const SERVICES_ADVISORY_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string; href: string }[] = [
   {
-    label: 'Feasibility Studies & Energy Nexus',
-    sub: 'Base-oil/waste-plastic recycling, WEFE Nexus, PSH & gravity storage',
+    label: 'Feasibility Studies & Contract Management',
+    sub: 'Bankable GCC feasibility studies, FIDIC project management & WEFE Nexus',
     route: 'advisory-trading',
     sectionId: 'feasibility-studies',
+    href: '#service-feasibility',
   },
   {
-    label: 'Commodity Trading',
-    sub: 'International supply of sugar, crude/refined oil, petrochemicals & clinker',
-    route: 'advisory-trading',
-    sectionId: 'industrial-trading',
-  },
-  {
-    label: 'Technical & Engineering Trainings',
-    sub: 'Professional courses in GIS, WebApps, water resources & WEFE Nexus',
-    route: 'advisory-trading',
-    sectionId: 'training-programs',
+    label: 'Training & Custom Software',
+    sub: 'Professional engineering training, GIS WebApps & calculation tools',
+    route: 'digital-tools',
+    sectionId: 'digital-twins',
+    href: '#service-training',
   },
 ];
 
-const PROJECTS_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string }[] = [
+const PROJECTS_LINKS: { label: string; sub: string; route: PageRoute; sectionId?: string; href: string }[] = [
+  {
+    label: 'Key Projects Track Record',
+    sub: 'Shell Oman, Al Maha, OOMCO and Dynea Pakistan EPC milestones',
+    route: 'advisory-trading',
+    sectionId: 'petrochemical-plants',
+    href: '#projects-track-record',
+  },
   {
     label: 'Turnkey EPC & Industrial Plants',
     sub: 'Buildings, factories, coal-to-gas, petrochemical & water infrastructure',
     route: 'advisory-trading',
     sectionId: 'petrochemical-plants',
+    href: '#projects-epc',
   },
   {
-    label: 'Pilot-to-Commercial Case Studies',
-    sub: 'Glaze powder pilot-to-EPC & feasibility-to-execution track record',
-    route: 'advisory-trading',
-    sectionId: 'feasibility-studies',
-  },
-  {
-    label: 'Contract Management & Field Gallery',
-    sub: 'Forecourt 3DLS calibration & field operations photo gallery',
+    label: 'Field Execution Gallery',
+    sub: 'Forecourt 3DLS calibration & site safety photo gallery',
     route: 'tank-calibration',
     sectionId: 'field-execution',
+    href: '#projects-gallery',
   },
 ];
 
@@ -233,18 +250,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <div className="mt-1 space-y-0.5">
                   {COMPANY_LINKS.map((item) => (
-                    <button
+                    <a
                       key={item.label}
-                      type="button"
+                      href={item.href}
                       role="menuitem"
-                      onClick={() => navigateAndClose(item.route, item.sectionId)}
-                      className="w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateAndClose(item.route, item.sectionId);
+                      }}
+                      className="block w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
                     >
                       <p className="text-sm font-semibold text-[#1F2933] group-hover:text-[#0F3D68]">
                         {item.label}
                       </p>
                       <p className="text-xs text-[#4B5563] mt-0.5">{item.sub}</p>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -290,35 +310,41 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#4B5563]">
                     Hardware &amp; Digital Platforms
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => navigateAndClose('products')}
+                  <a
+                    href="#products"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose('products');
+                    }}
                     className="text-xs font-semibold text-[#0F3D68] hover:text-[#165B9C] hover:underline cursor-pointer"
                   >
                     Full Catalog
-                  </button>
+                  </a>
                 </div>
                 <div className="mt-1 space-y-0.5">
                   {PRODUCT_LINKS.map((item) => (
-                    <button
+                    <a
                       key={item.label}
-                      type="button"
+                      href={item.href}
                       role="menuitem"
-                      onClick={() => navigateAndClose(item.route, item.sectionId)}
-                      className="w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateAndClose(item.route, item.sectionId);
+                      }}
+                      className="block w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
                     >
                       <p className="text-sm font-semibold text-[#1F2933] group-hover:text-[#0F3D68]">
                         {item.label}
                       </p>
                       <p className="text-xs text-[#4B5563] mt-0.5">{item.sub}</p>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
-          {/* 3. Services Two-Column Dropdown */}
+          {/* 3. Services Two-Column Dropdown (6 items total) */}
           <div className="relative">
             <button
               type="button"
@@ -353,52 +379,58 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-label="Services Submenu"
                 className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[720px] bg-white border border-[#E2E8F0] rounded-lg shadow-xl p-4 z-50 grid grid-cols-2 gap-6"
               >
-                {/* Left Column: Metrology, EPC & JV Engineering */}
+                {/* Column 1: Core Services (4 items) */}
                 <div>
                   <div className="pb-2 border-b border-[#E2E8F0] mb-2">
                     <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#0F3D68] font-semibold">
-                      Field Metrology, EPC &amp; JVs
+                      Core Services
                     </span>
                   </div>
                   <div className="space-y-1">
-                    {SERVICES_LEFT_LINKS.map((item) => (
-                      <button
+                    {SERVICES_CORE_LINKS.map((item) => (
+                      <a
                         key={item.label}
-                        type="button"
+                        href={item.href}
                         role="menuitem"
-                        onClick={() => navigateAndClose(item.route, item.sectionId)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateAndClose(item.route, item.sectionId);
+                        }}
+                        className="block w-full text-left px-3 py-2 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
                       >
                         <p className="text-xs sm:text-sm font-semibold text-[#1F2933] group-hover:text-[#0F3D68]">
                           {item.label}
                         </p>
                         <p className="text-[11px] text-[#4B5563] mt-0.5 leading-snug">{item.sub}</p>
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
 
-                {/* Right Column: Advisory, Trading & Training */}
+                {/* Column 2: Advisory & Digital (2 items) */}
                 <div>
                   <div className="pb-2 border-b border-[#E2E8F0] mb-2">
                     <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#0F3D68] font-semibold">
-                      Advisory, Trading &amp; Training
+                      Advisory &amp; Digital
                     </span>
                   </div>
                   <div className="space-y-1">
-                    {SERVICES_RIGHT_LINKS.map((item) => (
-                      <button
+                    {SERVICES_ADVISORY_LINKS.map((item) => (
+                      <a
                         key={item.label}
-                        type="button"
+                        href={item.href}
                         role="menuitem"
-                        onClick={() => navigateAndClose(item.route, item.sectionId)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateAndClose(item.route, item.sectionId);
+                        }}
+                        className="block w-full text-left px-3 py-2 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
                       >
                         <p className="text-xs sm:text-sm font-semibold text-[#1F2933] group-hover:text-[#0F3D68]">
                           {item.label}
                         </p>
                         <p className="text-[11px] text-[#4B5563] mt-0.5 leading-snug">{item.sub}</p>
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -442,18 +474,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <div className="mt-1 space-y-0.5">
                   {PROJECTS_LINKS.map((item) => (
-                    <button
+                    <a
                       key={item.label}
-                      type="button"
+                      href={item.href}
                       role="menuitem"
-                      onClick={() => navigateAndClose(item.route, item.sectionId)}
-                      className="w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateAndClose(item.route, item.sectionId);
+                      }}
+                      className="block w-full text-left px-3 py-2.5 rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer group"
                     >
                       <p className="text-sm font-semibold text-[#1F2933] group-hover:text-[#0F3D68]">
                         {item.label}
                       </p>
                       <p className="text-xs text-[#4B5563] mt-0.5">{item.sub}</p>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -461,9 +496,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* 5. Contact Us */}
-          <button
-            type="button"
-            onClick={() => navigateAndClose('contact')}
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateAndClose('contact');
+            }}
             aria-current={activeRoute === 'contact' ? 'page' : undefined}
             className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F3D68] ${
               activeRoute === 'contact'
@@ -478,7 +516,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 activeRoute === 'contact' ? 'bg-[#B91C1C] opacity-100' : 'opacity-0'
               }`}
             />
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: High-Contrast Request a Quote CTA + Mobile Menu Trigger */}
@@ -525,14 +563,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileGroup === 'company' && (
               <div className="pl-3 space-y-1 pb-2">
                 {COMPANY_LINKS.map((item) => (
-                  <button
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateAndClose(item.route, item.sectionId)}
-                    className="w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose(item.route, item.sectionId);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -553,14 +594,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileGroup === 'products' && (
               <div className="pl-3 space-y-1 pb-2">
                 {PRODUCT_LINKS.map((item) => (
-                  <button
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateAndClose(item.route, item.sectionId)}
-                    className="w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose(item.route, item.sectionId);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -580,27 +624,33 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             {mobileGroup === 'services' && (
               <div className="pl-3 space-y-1 pb-2">
-                <p className="px-3 py-1 font-[family-name:var(--font-mono)] text-[10px] text-[#0F3D68] uppercase">Field Metrology &amp; EPC</p>
-                {SERVICES_LEFT_LINKS.map((item) => (
-                  <button
+                <p className="px-3 py-1 font-[family-name:var(--font-mono)] text-[10px] text-[#0F3D68] uppercase">Core Services</p>
+                {SERVICES_CORE_LINKS.map((item) => (
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateAndClose(item.route, item.sectionId)}
-                    className="w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose(item.route, item.sectionId);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
-                <p className="px-3 py-1 mt-2 font-[family-name:var(--font-mono)] text-[10px] text-[#0F3D68] uppercase">Advisory &amp; Training</p>
-                {SERVICES_RIGHT_LINKS.map((item) => (
-                  <button
+                <p className="px-3 py-1 mt-2 font-[family-name:var(--font-mono)] text-[10px] text-[#0F3D68] uppercase">Advisory &amp; Digital</p>
+                {SERVICES_ADVISORY_LINKS.map((item) => (
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateAndClose(item.route, item.sectionId)}
-                    className="w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose(item.route, item.sectionId);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -621,30 +671,36 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileGroup === 'projects' && (
               <div className="pl-3 space-y-1 pb-2">
                 {PROJECTS_LINKS.map((item) => (
-                  <button
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateAndClose(item.route, item.sectionId)}
-                    className="w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateAndClose(item.route, item.sectionId);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-md text-xs text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#0F3D68] cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigateAndClose('contact')}
-            className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-semibold border-t border-[#E2E8F0] min-h-[44px] cursor-pointer ${
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateAndClose('contact');
+            }}
+            className={`block w-full text-left px-3 py-2.5 rounded-md text-sm font-semibold border-t border-[#E2E8F0] min-h-[44px] cursor-pointer ${
               activeRoute === 'contact'
                 ? 'bg-[#F8FAFC] text-[#0F3D68]'
                 : 'text-[#1F2933] hover:bg-[#F8FAFC]'
             }`}
           >
             Contact Us
-          </button>
+          </a>
 
           <div className="pt-2">
             <button

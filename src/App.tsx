@@ -5,14 +5,16 @@ import { DigitalToolsPage } from './components/DigitalToolsPage';
 import { DivisionDetailPages } from './components/DivisionDetailPages';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
-import { HomeAboutSection } from './components/HomeAboutSection';
-import { HomeClientsSection } from './components/HomeClientsSection';
 import { HomeLeadershipSection } from './components/HomeLeadershipSection';
-import { HomeOfferingsSection } from './components/HomeOfferingsSection';
+import { HomeProductsSection } from './components/HomeProductsSection';
+import { KeyProjectsSection } from './components/KeyProjectsSection';
 import { Navbar } from './components/Navbar';
 import { PersistentThemeBackground } from './components/PersistentThemeBackground';
 import { ProductsPage } from './components/ProductsPage';
+import { QuoteBannerSection } from './components/QuoteBannerSection';
 import { QuoteModal } from './components/QuoteModal';
+import { TrustedBySection } from './components/TrustedBySection';
+import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { PageRoute } from './data/companyData';
 import { ServiceDivision } from './utils/inquiryLogic';
 
@@ -64,10 +66,12 @@ export default function App() {
               onExploreCapabilities={handleExploreServices}
               onRequestQuote={() => handleOpenQuote('tank-calibration')}
             />
-            <HomeAboutSection onNavigate={handleNavigate} />
-            <HomeOfferingsSection onNavigate={handleNavigate} />
+            <TrustedBySection />
+            <WhatWeDoSection onNavigate={handleNavigate} />
+            <HomeProductsSection onNavigate={handleNavigate} />
+            <KeyProjectsSection onNavigate={handleNavigate} />
             <HomeLeadershipSection onNavigate={handleNavigate} />
-            <HomeClientsSection />
+            <QuoteBannerSection onOpenQuote={() => handleOpenQuote('tank-calibration')} />
           </>
         ) : activeRoute === 'about' ? (
           <AboutCompanyPage
