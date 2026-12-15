@@ -496,7 +496,7 @@ export const DivisionDetailPages: React.FC<DivisionDetailPagesProps> = ({
                 </h1>
                 <p className="mt-4 text-base text-[#4B5563] leading-relaxed max-w-2xl">
                   PhD &amp; Chartered (PEng) team with 22+ years in flood modeling, dam
-                  optimization, desalination, and turnkey construction via Modern Blue Horizon JV.
+                  optimization, desalination, and turnkey construction via Blue Horizon International Group JV.
                 </p>
                 <div className="mt-7">
                   <button

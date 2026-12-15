@@ -61,8 +61,8 @@ export default function App() {
         {activeRoute === 'home' ? (
           <>
             <HeroSection
-              onExploreServices={handleExploreServices}
-              onContactUs={() => handleNavigate('contact')}
+              onExploreCapabilities={handleExploreServices}
+              onRequestQuote={() => handleOpenQuote('tank-calibration')}
             />
             <HomeAboutSection onNavigate={handleNavigate} />
             <HomeOfferingsSection onNavigate={handleNavigate} />

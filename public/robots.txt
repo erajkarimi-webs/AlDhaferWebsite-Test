@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aldhaferinternational.com/sitemap.xml

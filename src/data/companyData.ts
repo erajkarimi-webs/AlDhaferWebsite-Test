@@ -614,8 +614,8 @@ export const CLIENT_PARTNERS = [
   { name: 'Al Maha Petroleum', sector: 'Petroleum Marketing & Depots · Oman' },
   { name: 'Shell Oman', sector: 'Service Stations & Lubricants · Oman' },
   { name: 'Mazaya Fueling', sector: 'Downstream Infrastructure · Saudi Arabia' },
-  { name: 'Petroley & Petrolat', sector: 'Industrial Fuel Networks · Saudi Arabia' },
-  { name: 'Modern Blue Horizon JV', sector: 'Water, Civil & Construction · Oman' },
+  { name: 'Petrolat Fuel Stations', sector: 'Industrial Fuel Networks · Saudi Arabia' },
+  { name: 'Blue Horizon International Group JV', sector: 'Water, Civil & Construction · Oman' },
 ];
 
 export const LEADERSHIP_CREDENTIALS = [
@@ -645,7 +645,7 @@ export const HOME_FAQS: FaqItem[] = [
     category: 'Core',
     question: 'Do you provide turnkey civil and water infrastructure consultancy?',
     answer:
-      'Yes. Our PhD and Chartered (PEng) engineers deliver flood modeling, dam optimization, wastewater systems, desalination, and turnkey construction via Modern Blue Horizon JV.',
+      'Yes. Our PhD and Chartered (PEng) engineers deliver flood modeling, dam optimization, wastewater systems, desalination, and turnkey construction via Blue Horizon International Group JV.',
   },
   {
     id: 'faq-certification',
@@ -706,7 +706,7 @@ export const CIVIL_WATER_PRACTICES = [
   {
     code: '04',
     title: 'Turnkey Building & Industrial Structures',
-    tools: 'Modern Blue Horizon International JV',
+    tools: 'Blue Horizon International Group International JV',
     description:
       'Architectural design, structural engineering, and turnkey construction for warehouses, logistics hubs, and commercial developments.',
   },
@@ -835,7 +835,7 @@ export const COMPANY_PRODUCT_LINES: CompanyProductLine[] = [
   {
     title: 'Civil, Hydraulic & Water Resources Consultancy',
     description:
-      'Wadi flood risk modeling, multi-reservoir pumped-storage optimization, desalination engineering, and turnkey structures with Modern Blue Horizon JV.',
+      'Wadi flood risk modeling, multi-reservoir pumped-storage optimization, desalination engineering, and turnkey structures with Blue Horizon International Group JV.',
     route: 'civil-water',
     sectionId: 'hydrological-modeling',
   },

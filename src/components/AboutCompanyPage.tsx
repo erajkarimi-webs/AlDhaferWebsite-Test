@@ -90,7 +90,7 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                   </div>
                   <div>
                     <dt className="text-xs text-[#4B5563]">Civil &amp; JV Partner</dt>
-                    <dd className="mt-1 font-semibold text-[#1F2933]">Modern Blue Horizon</dd>
+                    <dd className="mt-1 font-semibold text-[#1F2933]">Blue Horizon International Group</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-[#4B5563]">Regional Presence</dt>
