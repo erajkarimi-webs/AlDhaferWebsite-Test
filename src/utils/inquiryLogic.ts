@@ -69,7 +69,7 @@ export const CORPORATE_INQUIRY_EMAIL = 'info@aldhaferinternational.com';
 export const EMAIL_API_ENDPOINT = 'https://api.web3forms.com/submit';
 export const WEB3FORMS_ACCESS_KEY =
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY) ||
-  '312891d4-89c5-4d7a-8b89-1234567890ab';
+  '45701225-9253-4546-8d20-31ceb99ec61f';
 export const EMAIL_SUBJECT = 'New Technical Proposal / Inquiry - Al-Dhafer International';
 
 export const FIELD_LABELS = {
