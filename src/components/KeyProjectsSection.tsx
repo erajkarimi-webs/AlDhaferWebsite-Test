@@ -13,7 +13,7 @@ export const KEY_PROJECTS_DATA = [
     location: 'Oman',
     period: '2020–2022',
     status: 'Completed' as const,
-    image: '/assets/projects/shell.webp',
+    image: '/assets/aistudio/Shell_Oman_Projects_22b407cc.png',
     description:
       'Comprehensive non-intrusive 3D laser tank calibration across Shell Oman retail service station network meeting stringent API MPMS metrology standards.',
   },
@@ -23,7 +23,7 @@ export const KEY_PROJECTS_DATA = [
     location: 'Oman',
     period: '2018–2027',
     status: 'Ongoing' as const,
-    image: '/assets/projects/almaha.webp',
+    image: '/assets/aistudio/AlMaha_Projects_ca262625.png',
     description:
       'Long-term framework agreement for ATEX Zone 0 3DLS laser calibration, ATG probe integration, and wetstock calibration audits across Al Maha depots.',
   },
@@ -33,7 +33,7 @@ export const KEY_PROJECTS_DATA = [
     location: 'Oman',
     period: '2020–2023 & 2026–2028',
     status: 'Ongoing' as const,
-    image: '/assets/projects/oomco.webp',
+    image: '/assets/aistudio/OmanOil_Projects_282c36ef.jpg',
     description:
       'Multi-year calibration partnership providing high-precision volumetric tank charts and MagLink console calibration for Oman Oil Marketing Company stations.',
   },
@@ -43,7 +43,7 @@ export const KEY_PROJECTS_DATA = [
     location: 'Pakistan',
     period: '2026–2027',
     status: 'Ongoing' as const,
-    image: '/assets/projects/dynea.webp',
+    image: '/assets/aistudio/DYNEA_Glaze_Powder_Project_64942543.jpg',
     description:
       'Turnkey engineering, procurement, and construction (EPC) for an advanced industrial glaze powder production facility and process plant infrastructure.',
   },

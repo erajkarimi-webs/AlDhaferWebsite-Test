@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AboutCompanyPage } from './components/AboutCompanyPage';
 import { ContactPage } from './components/ContactPage';
 import { DigitalToolsPage } from './components/DigitalToolsPage';
@@ -18,13 +18,79 @@ import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { PageRoute } from './data/companyData';
 import { ServiceDivision } from './utils/inquiryLogic';
 
+const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
+  home: {
+    title: 'Al-Dhafer International | Tank Calibration, ATG & Engineering in Oman',
+    description:
+      'Muscat-based since 2011: 3D laser tank calibration (99.95% accuracy) for Shell Oman, Al Maha and OOMCO, plus Automatic Tank Gauging, water engineering and EPC projects in Oman, the GCC and Pakistan.',
+  },
+  about: {
+    title: 'About Al-Dhafer International | Our Story, Leadership & Partnerships',
+    description:
+      'Learn about our history since 2011 starting as Al-Dhafer Trading & Construction Est., executive leadership, Our Story timeline, and Group & Partnerships.',
+  },
+  products: {
+    title: 'Products | ATGs, Wastewater Systems & Engineering WebApps',
+    description:
+      'Explore our certified forecourt ATG probes, MagLink consoles, decentralized wastewater treatment packages, and AI digital twin platforms.',
+  },
+  'tank-calibration': {
+    title: '3D Laser Tank Calibration & ATG Services | Al-Dhafer International',
+    description:
+      'Non-intrusive DOVER 3D laser tank calibration achieving 99.95% accuracy, ATEX Zone 0 certification, and ProGauge ATG audits across Oman and Saudi Arabia.',
+  },
+  'civil-water': {
+    title: 'Civil & Water Resources Engineering | Al-Dhafer International',
+    description:
+      'Hydrological flood modeling, dam optimization, desalination, and water infrastructure consultancy by chartered PEng and PhD experts.',
+  },
+  'advisory-trading': {
+    title: 'Feasibility Studies, EPC & Industrial Trading | Al-Dhafer International',
+    description:
+      'Bankable GCC feasibility studies, industrial plant EPC, and international petrochemical trading under standard commercial terms.',
+  },
+  'digital-tools': {
+    title: 'Digital Twins & Engineering Software | Al-Dhafer International',
+    description:
+      'Proprietary software suites including TwinStream, FRetailRisk, GeoEnergy Planner, AquaCalcs, and Quantum-QS for infrastructure engineering.',
+  },
+  contact: {
+    title: 'Contact Us | Al-Dhafer International Muscat Headquarters',
+    description:
+      'Get in touch with our Muscat headquarters for engineering proposals, 3D laser calibration bookings, and technical consultations.',
+  },
+};
+
 export default function App() {
   const [activeRoute, setActiveRoute] = useState<PageRoute>('home');
   const [quoteOpen, setQuoteOpen] = useState<boolean>(false);
   const [quoteDivision, setQuoteDivision] = useState<ServiceDivision>('tank-calibration');
 
+  useEffect(() => {
+    const meta = PAGE_META[activeRoute] || PAGE_META.home;
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute('content', meta.description);
+    }
+  }, [activeRoute]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const hash = window.location.hash.replace('#', '') as PageRoute;
+      if (PAGE_META[hash]) {
+        setActiveRoute(hash);
+      } else {
+        setActiveRoute('home');
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const handleNavigate = (route: PageRoute, sectionId?: string) => {
     setActiveRoute(route);
+    window.history.pushState({ route }, '', `#${route}`);
     if (sectionId) {
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);

@@ -16,22 +16,22 @@ interface HomeProductCard {
 
 const HOME_PRODUCTS: HomeProductCard[] = [
   {
-    title: 'Automatic Tank Gauging (ATGs)',
-    summary: 'Real-time fuel and liquid inventory monitoring systems.',
+    title: 'Automatic Tank Gauging & 3D Laser Scanning',
+    summary: 'Certified high-precision ATG probes, consoles, and ATEX-approved 3D laser tank scanning hardware for real-time inventory monitoring, leak detection, and volumetric calibration.',
     icon: Gauge,
     route: 'products',
     sectionId: 'product-atg',
   },
   {
-    title: 'Decentralized Wastewater Treatment Packages',
-    summary: 'Compact, modular treatment units for residential, commercial, and industrial sites.',
+    title: 'Decentralized WWT Packages',
+    summary: 'Compact, modular, and skid-mounted wastewater treatment units engineered for rapid installation across residential compounds, commercial sites, and industrial facilities.',
     icon: Droplets,
     route: 'products',
     sectionId: 'product-wwtp',
   },
   {
-    title: 'Software & Engineering Apps',
-    summary: 'Custom digital platforms, operational twins, and engineering calculation tools.',
+    title: 'WebApps & Mobile Apps',
+    summary: 'Custom cloud platforms, AI-backed wetstock digital twins, engineering calculation suites, and field-operations mobile applications built for energy and water workflows.',
     icon: Cpu,
     route: 'products',
     sectionId: 'product-digital-twins',
@@ -47,9 +47,9 @@ export const HomeProductsSection: React.FC<HomeProductsSectionProps> = ({ onNavi
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 lg:mb-12">
-          <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#1E5A96]">
-            <span aria-hidden="true" className="w-1.5 h-1.5 bg-[#B8292F]" />
-            Our Products
+          <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[#0F3D68]">
+            <span aria-hidden="true" className="w-1.5 h-1.5 bg-[#B91C1C]" />
+            OUR PRODUCTS
           </p>
           <h2
             id="our-products-heading"
@@ -65,10 +65,10 @@ export const HomeProductsSection: React.FC<HomeProductsSectionProps> = ({ onNavi
             return (
               <article
                 key={product.title}
-                className="group bg-white/95 border border-[#E2E8F0] hover:border-[#1E5A96] rounded-lg p-7 shadow-2xs flex flex-col justify-between transition-colors duration-150"
+                className="group bg-white/95 border border-[#E2E8F0] hover:border-[#0F3D68] rounded-lg p-7 shadow-2xs flex flex-col justify-between transition-colors duration-150"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-md bg-[#F6F9FC] border border-[#E2E8F0] flex items-center justify-center text-[#1E5A96]">
+                  <div className="w-11 h-11 rounded-md bg-[#F6F9FC] border border-[#E2E8F0] flex items-center justify-center text-[#0F3D68]">
                     <IconComponent className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-5 font-[family-name:var(--font-display)] text-lg sm:text-xl font-bold text-[#1F2933] tracking-tight leading-snug">
@@ -83,9 +83,9 @@ export const HomeProductsSection: React.FC<HomeProductsSectionProps> = ({ onNavi
                   <button
                     type="button"
                     onClick={() => onNavigate(product.route, product.sectionId)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E5A96] hover:text-[#154372] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E5A96]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D68] hover:text-[#165B9C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D68]"
                   >
-                    View Products
+                    View Products →
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

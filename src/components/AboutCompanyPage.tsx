@@ -277,6 +277,9 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                       <img
                         src={member.photo}
                         alt={`${member.name} — ${member.role}`}
+                        loading="lazy"
+                        width="64"
+                        height="64"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-top"
                       />
@@ -375,6 +378,9 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
                 <img
                   src={SITE_IMAGES.progaugeAtgSuite}
                   alt="DOVER ProGauge MagLink LX console, XMT-SI-RF/RS485 and XMT-EXd magnetostrictive probes, and station forecourt telemetry architecture"
+                  loading="lazy"
+                  width="600"
+                  height="400"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto object-contain rounded"
                 />
@@ -408,6 +414,9 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
               <img
                 src={SITE_IMAGES.engineeringWorkflow}
                 alt="Al-Dhafer Engineering Lifecycle: Idea, Design, Analyze, Build, Protect"
+                loading="lazy"
+                width="800"
+                height="400"
                 referrerPolicy="no-referrer"
                 className="w-full h-auto object-contain"
               />
@@ -437,6 +446,9 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
               <img
                 src={SITE_IMAGES.atexCertificateTable}
                 alt="European Standards and ATEX Safety Certificate AR 17 ATEX 084 START ITALIANA for 3D laser scan machine"
+                loading="lazy"
+                width="600"
+                height="400"
                 referrerPolicy="no-referrer"
                 className="w-full h-auto object-contain"
               />

@@ -50,13 +50,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <h1
             id="hero-heading"
-            className="mt-3 font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-bold tracking-tight text-white leading-[1.12] text-balance"
+            className="mt-3 font-[family-name:var(--font-display)] text-[clamp(1.8rem,3.4vw,3.1rem)] font-bold tracking-tight text-white leading-[1.15] text-balance"
           >
-            Oman's Specialist in 3D Laser Tank Calibration &amp; Fuel-Station Engineering
+            Oman's Specialist in Industrial Metrology, 3D Laser Scanning, Fuel Station Services and Technology, EPC, Contract Management, and Trading
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-2xl">
-            Since 2011, we have calibrated, monitored and built fuel, water and industrial infrastructure for Shell Oman, Al Maha, OOMCO and partners across Oman, the GCC and Pakistan.
+          <p className="mt-5 text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-3xl">
+            Founded in 2011 and expanding into specialized fuel station services in 2018, AlDhafer International delivers underground and aboveground tank calibration, automation systems, AI and software engineering, turnkey EPC projects, feasibility studies, petrochemical trading, and engineering and management training. We operate across Oman, Saudi Arabia, and Pakistan alongside leading energy and oil &amp; gas operators including OOMCO, Al Maha Petroleum Products, Shell Oman, Mazaya Fuel, Petroley, Petrolat, Well, and DYNEA Pakistan.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
