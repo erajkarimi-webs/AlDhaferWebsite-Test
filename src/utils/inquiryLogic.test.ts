@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildProposalPlainText,
+  calculateVolumetricAudit,
+  createProposalReference,
+  EMAIL_API_ENDPOINT,
+  EMAIL_SUBJECT,
+  FIELD_LABELS,
+  WEB3FORMS_ACCESS_KEY,
+  validateProposalRequest,
+  validateQuickEmail,
+} from './inquiryLogic';
+
+test('validateProposalRequest rejects empty required fields and invalid email', () => {
+  const res = validateProposalRequest({
+    fullName: '',
+    organization: 'A',
+    email: 'invalid-email',
+    phone: '123',
+    division: 'tank-calibration',
+    location: 'Muscat',
+    scopeSummary: 'short',
+  });
+
+  assert.equal(res.valid, false);
+  assert.ok(res.errors.fullName);
+  assert.ok(res.errors.organization);
+  assert.ok(res.errors.email);
+  assert.ok(res.errors.phone);
+  assert.ok(res.errors.scopeSummary);
+});
+
+test('validateProposalRequest accepts complete valid engineering inquiry', () => {
+  const res = validateProposalRequest({
+    fullName: 'Tariq Al-Balushi',
+    organization: 'Oman Oil Marketing Company',
+    email: 'tariq@oomco.om',
+    phone: '+968 9123 4567',
+    division: 'tank-calibration',
+    location: 'Nizwa / Firq',
+    scopeSummary: '3D laser calibration for 4 underground storage tanks (50,000L each).',
+  });
+
+  assert.equal(res.valid, true);
+  assert.deepEqual(res.errors, {});
+});
+
+test('validateQuickEmail validates business email format', () => {
+  assert.equal(validateQuickEmail('info@aldhaferinternational.com'), null);
+  assert.ok(validateQuickEmail('not-an-email'));
+});
+
+test('createProposalReference formats deterministic division-prefixed reference', () => {
+  const ref = createProposalReference('civil-water', 1765432109876);
+  assert.equal(ref, 'ADC-WRE-2026-09876');
+});
+
+test('buildProposalPlainText formats clean engineering inquiry summary', () => {
+  const submitted = {
+    referenceId: 'ADT-3DLS-2026-12345',
+    submittedAt: '02 Dec 2026',
+    input: {
+      fullName: 'Tariq Al-Balushi',
+      organization: 'Oman Oil Marketing',
+      email: 'tariq@oomco.om',
+      phone: '+968 9123 4567',
+      division: 'tank-calibration' as const,
+      location: 'Muscat, Oman',
+      scopeSummary: '3D laser scan for 4 underground fuel tanks.',
+    },
+  };
+
+  const plain = buildProposalPlainText(submitted);
+  assert.ok(plain.includes('Reference ID: ADT-3DLS-2026-12345'));
+  assert.ok(plain.includes('Service Division: Tank Calibration & ATG'));
+  assert.ok(plain.includes('Full Name: Tariq Al-Balushi'));
+});
+
+test('Web3Forms configuration constants are intact', () => {
+  assert.equal(EMAIL_API_ENDPOINT, 'https://api.web3forms.com/submit');
+  assert.ok(typeof WEB3FORMS_ACCESS_KEY === 'string' && WEB3FORMS_ACCESS_KEY.length > 0);
+  assert.ok(EMAIL_SUBJECT.includes('Al-Dhafer'));
+  assert.ok(FIELD_LABELS.fullName && FIELD_LABELS.email);
+});
+
+test('calculateVolumetricAudit accurately quantifies 99.95% calibration improvement and 1.5h/tank schedule', () => {
+  const audit = calculateVolumetricAudit({
+    tankCount: 4,
+    capacityLitersPerTank: 50000,
+    monthlyThroughputPerTankLiters: 150000,
+    nominalErrorPercent: 0.65,
+    fuelPriceOmrPerLiter: 0.239,
+  });
+
+  assert.equal(audit.totalNominalCapacityLiters, 200000);
+  assert.equal(audit.annualThroughputLiters, 7200000);
+  assert.equal(audit.legacyAnnualVarianceLiters, 46800);
+  assert.equal(audit.doverAnnualVarianceLiters, 3600);
+  assert.equal(audit.recoverableVarianceLiters, 43200);
+  assert.equal(audit.estimatedAnnualExposureOmr, 10324.8);
+  assert.equal(audit.estimatedScanDurationHours, 6);
+});
