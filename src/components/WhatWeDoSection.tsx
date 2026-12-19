@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, BarChart3, Cpu, Droplets, Factory, ShieldCheck } from 'lucide-react';
 import { PageRoute } from '../data/companyData';
 
@@ -55,6 +55,12 @@ const WHAT_WE_DO_CARDS = [
 ];
 
 export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({ onNavigate }) => {
+  const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
+
+  const toggleFlip = (number: string) => {
+    setFlippedMap((prev) => ({ ...prev, [number]: !prev[number] }));
+  };
+
   return (
     <section
       id="our-services"
@@ -73,7 +79,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({ onNavigate }) 
             What We Do
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#4B5563] leading-relaxed">
-            Delivering precision engineering, metrology, and turnkey execution for energy, water, and industrial sectors.
+            Delivering precision engineering, metrology, and turnkey execution for energy, water, and industrial sectors. Hover or click any card to view details.
           </p>
         </div>
 
@@ -81,39 +87,70 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({ onNavigate }) 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-6">
           {WHAT_WE_DO_CARDS.slice(0, 3).map((card) => {
             const IconComponent = card.icon;
+            const isFlipped = !!flippedMap[card.number];
             return (
               <div
                 key={card.number}
-                className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group h-full"
+                className="h-[280px] [perspective:1000px] cursor-pointer group"
+                onClick={() => toggleFlip(card.number)}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-bold text-[#B91C1C]">
-                      {card.number}
-                    </span>
-                    <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0F3D68] group-hover:bg-[#0F3D68] group-hover:text-white transition-colors">
-                      <IconComponent className="w-5 h-5" aria-hidden="true" />
+                <div
+                  className={`relative w-full h-full duration-500 [transform-style:preserve-3d] shadow-sm hover:shadow-md rounded-lg transition-transform ${
+                    isFlipped ? '[transform:rotateY(180deg)]' : 'group-hover:[transform:rotateY(180deg)]'
+                  }`}
+                >
+                  {/* Front Face */}
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-white rounded-lg border border-[#E2E8F0] p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="font-[family-name:var(--font-mono)] text-sm font-bold text-[#B91C1C]">
+                          {card.number}
+                        </span>
+                        <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0F3D68]">
+                          <IconComponent className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                      </div>
+                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#1F2933]">
+                        {card.title}
+                      </h3>
+                    </div>
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-semibold text-[#0F3D68]">
+                      <span>Hover or click to view details</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#1F2933] group-hover:text-[#0F3D68] transition-colors">
-                    {card.title}
-                  </h3>
+                  {/* Back Face */}
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#0F3D68] text-white rounded-lg border border-[#0F3D68] p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-[family-name:var(--font-mono)] text-xs text-sky-200">
+                          {card.number} · Overview
+                        </span>
+                        <IconComponent className="w-4 h-4 text-sky-300" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-white mb-2">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[#E2E8F0]">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(card.route, card.sectionId)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D68] hover:text-[#B91C1C] transition-colors cursor-pointer"
-                  >
-                    Explore service →
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                    <div className="pt-3 border-t border-sky-800">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate(card.route, card.sectionId);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-sky-200 transition-colors cursor-pointer"
+                      >
+                        Explore service →
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -124,39 +161,70 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({ onNavigate }) 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[850px] mx-auto">
           {WHAT_WE_DO_CARDS.slice(3).map((card) => {
             const IconComponent = card.icon;
+            const isFlipped = !!flippedMap[card.number];
             return (
               <div
                 key={card.number}
-                className="bg-white rounded-lg border border-[#E2E8F0] p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group h-full"
+                className="h-[280px] [perspective:1000px] cursor-pointer group"
+                onClick={() => toggleFlip(card.number)}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-bold text-[#B91C1C]">
-                      {card.number}
-                    </span>
-                    <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0F3D68] group-hover:bg-[#0F3D68] group-hover:text-white transition-colors">
-                      <IconComponent className="w-5 h-5" aria-hidden="true" />
+                <div
+                  className={`relative w-full h-full duration-500 [transform-style:preserve-3d] shadow-sm hover:shadow-md rounded-lg transition-transform ${
+                    isFlipped ? '[transform:rotateY(180deg)]' : 'group-hover:[transform:rotateY(180deg)]'
+                  }`}
+                >
+                  {/* Front Face */}
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-white rounded-lg border border-[#E2E8F0] p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="font-[family-name:var(--font-mono)] text-sm font-bold text-[#B91C1C]">
+                          {card.number}
+                        </span>
+                        <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0F3D68]">
+                          <IconComponent className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                      </div>
+                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#1F2933]">
+                        {card.title}
+                      </h3>
+                    </div>
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-semibold text-[#0F3D68]">
+                      <span>Hover or click to view details</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#1F2933] group-hover:text-[#0F3D68] transition-colors">
-                    {card.title}
-                  </h3>
+                  {/* Back Face */}
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#0F3D68] text-white rounded-lg border border-[#0F3D68] p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-[family-name:var(--font-mono)] text-xs text-sky-200">
+                          {card.number} · Overview
+                        </span>
+                        <IconComponent className="w-4 h-4 text-sky-300" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-white mb-2">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[#E2E8F0]">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(card.route, card.sectionId)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D68] hover:text-[#B91C1C] transition-colors cursor-pointer"
-                  >
-                    Explore service →
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                    <div className="pt-3 border-t border-sky-800">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate(card.route, card.sectionId);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-sky-200 transition-colors cursor-pointer"
+                      >
+                        Explore service →
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             );

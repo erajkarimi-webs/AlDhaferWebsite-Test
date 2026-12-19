@@ -133,6 +133,20 @@ export const AboutCompanyPage: React.FC<AboutCompanyPageProps> = ({
         </div>
       </section>
 
+      {/* Core Expertise Overview (Transferred from Homepage Hero) */}
+      <section className="bg-white border-b border-[#E2E8F0] py-14 lg:py-16">
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-10">
+          <div className="max-w-4xl">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-[#0F3D68] tracking-tight leading-snug">
+              Oman's Specialist in Industrial Metrology, 3D Laser Scanning, Fuel Station Services and Technology, EPC, Contract Management, and Trading
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#4B5563] leading-relaxed">
+              Founded in 2011 and expanding into specialized fuel station services in 2018, AlDhafer International delivers underground and aboveground tank calibration, automation systems, AI and software engineering, turnkey EPC projects, feasibility studies, petrochemical trading, and engineering and management training. We operate across Oman, Saudi Arabia, and Pakistan alongside leading energy and oil &amp; gas operators including OOMCO, Al Maha Petroleum Products, Shell Oman, Mazaya Fuel, Petroley, Petrolat, Well, and DYNEA Pakistan.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Our Story Timeline Section */}
       <section
         id="our-story"
