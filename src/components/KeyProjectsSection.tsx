@@ -47,6 +47,26 @@ export const KEY_PROJECTS_DATA = [
     description:
       'Turnkey engineering, procurement, and construction (EPC) for an advanced industrial glaze powder production facility and process plant infrastructure.',
   },
+  {
+    client: 'Styrene Monomer Plant',
+    type: 'World-Scale SM Production Facility',
+    location: 'Regional / GCC',
+    period: '2026–2029',
+    status: 'Ongoing' as const,
+    image: '/assets/aistudio/Styrene_Monomer_Production_Plant__e010a5d6_2K_d6e85024.jpg',
+    description:
+      'Leading technology transfer, project financing, and execution management for a confidential, world-scale Styrene Monomer (SM) facility (150,000–300,000 TPA) achieving backward integration for GPPS and HIPS operations under EB–SM licensing and EPC/EPCF execution.',
+  },
+  {
+    client: 'Waste Plastic to Hydrocarbons Plant',
+    type: 'Circular Economy Waste-to-Energy',
+    location: 'Oman',
+    period: '2025–2028',
+    status: 'Ongoing' as const,
+    image: '/assets/aistudio/Plastic_waste_to_hydrocarbons_plant_224e96d1_2K_d32f6952.jpg',
+    description:
+      'Deploying advanced Mexican licensed technology, AlDhafer International is developing an ongoing waste-to-energy initiative in Oman to convert plastic waste into high-value hydrocarbons (2025–2028), advancing circular economy objectives by diverting non-recyclable plastics from landfills and transforming them into usable industrial fuel and chemical feedstocks.',
+  },
 ];
 
 export const KeyProjectsSection: React.FC<KeyProjectsSectionProps> = ({ onNavigate }) => {
@@ -55,7 +75,7 @@ export const KeyProjectsSection: React.FC<KeyProjectsSectionProps> = ({ onNaviga
       aria-labelledby="key-projects-heading"
       className="py-14 lg:py-18 bg-white border-b border-[#E2E8F0]"
     >
-      <div className="max-w-[1340px] mx-auto px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#0F3D68]">
@@ -78,7 +98,7 @@ export const KeyProjectsSection: React.FC<KeyProjectsSectionProps> = ({ onNaviga
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {KEY_PROJECTS_DATA.map((project) => {
             const isOngoing = project.status === 'Ongoing';
             return (
