@@ -13,11 +13,14 @@ import { PersistentThemeBackground } from './components/PersistentThemeBackgroun
 import { ProductsPage } from './components/ProductsPage';
 import { QuoteBannerSection } from './components/QuoteBannerSection';
 import { QuoteModal } from './components/QuoteModal';
+import { StructuredData } from './components/StructuredData';
 import { TrustedBySection } from './components/TrustedBySection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { PageRoute } from './data/companyData';
 import { ServiceDivision } from './utils/inquiryLogic';
 import { registerCompanyWebMcpTools } from './utils/webmcp';
+
+const BASE_URL = 'https://aldhaferinternational.com';
 
 const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
@@ -70,10 +73,20 @@ export default function App() {
   useEffect(() => {
     const meta = PAGE_META[activeRoute] || PAGE_META.home;
     document.title = meta.title;
+
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
       descTag.setAttribute('content', meta.description);
     }
+
+    const canonicalHref = activeRoute === 'home' ? `${BASE_URL}/` : `${BASE_URL}/${activeRoute}`;
+    let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.rel = 'canonical';
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.href = canonicalHref;
   }, [activeRoute]);
 
   useEffect(() => {
@@ -129,6 +142,7 @@ export default function App() {
 
   return (
     <>
+      <StructuredData route={activeRoute} />
       <PersistentThemeBackground />
       <div id="top" className="min-h-screen flex flex-col relative z-[1] text-[#1F2933]">
         <Navbar
@@ -137,59 +151,59 @@ export default function App() {
           onOpenQuote={() => handleOpenQuote('tank-calibration')}
         />
 
-      <main className="flex-1">
-        {activeRoute === 'home' ? (
-          <>
-            <HeroSection
-              onExploreCapabilities={handleExploreServices}
-              onRequestQuote={() => handleOpenQuote('tank-calibration')}
+        <main className="flex-1">
+          {activeRoute === 'home' ? (
+            <>
+              <HeroSection
+                onExploreCapabilities={handleExploreServices}
+                onRequestQuote={() => handleOpenQuote('tank-calibration')}
+              />
+              <TrustedBySection />
+              <WhatWeDoSection onNavigate={handleNavigate} />
+              <HomeProductsSection onNavigate={handleNavigate} />
+              <KeyProjectsSection onNavigate={handleNavigate} />
+              <HomeLeadershipSection onNavigate={handleNavigate} />
+              <QuoteBannerSection onOpenQuote={() => handleOpenQuote('tank-calibration')} />
+            </>
+          ) : activeRoute === 'about' ? (
+            <AboutCompanyPage
+              onNavigate={handleNavigate}
+              onOpenQuote={handleOpenQuote}
             />
-            <TrustedBySection />
-            <WhatWeDoSection onNavigate={handleNavigate} />
-            <HomeProductsSection onNavigate={handleNavigate} />
-            <KeyProjectsSection onNavigate={handleNavigate} />
-            <HomeLeadershipSection onNavigate={handleNavigate} />
-            <QuoteBannerSection onOpenQuote={() => handleOpenQuote('tank-calibration')} />
-          </>
-        ) : activeRoute === 'about' ? (
-          <AboutCompanyPage
-            onNavigate={handleNavigate}
-            onOpenQuote={handleOpenQuote}
-          />
-        ) : activeRoute === 'contact' ? (
-          <ContactPage
-            onBackHome={() => handleNavigate('home')}
-            onNavigate={handleNavigate}
-          />
-        ) : activeRoute === 'products' ? (
-          <ProductsPage
-            onNavigate={handleNavigate}
-            onOpenQuote={handleOpenQuote}
-          />
-        ) : activeRoute === 'digital-tools' ? (
-          <DigitalToolsPage
-            onNavigate={handleNavigate}
-            onOpenQuote={handleOpenQuote}
-          />
-        ) : (
-          <DivisionDetailPages
-            route={activeRoute}
-            onBackHome={() => handleNavigate('home')}
-            onOpenQuote={handleOpenQuote}
-          />
-        )}
-      </main>
+          ) : activeRoute === 'contact' ? (
+            <ContactPage
+              onBackHome={() => handleNavigate('home')}
+              onNavigate={handleNavigate}
+            />
+          ) : activeRoute === 'products' ? (
+            <ProductsPage
+              onNavigate={handleNavigate}
+              onOpenQuote={handleOpenQuote}
+            />
+          ) : activeRoute === 'digital-tools' ? (
+            <DigitalToolsPage
+              onNavigate={handleNavigate}
+              onOpenQuote={handleOpenQuote}
+            />
+          ) : (
+            <DivisionDetailPages
+              route={activeRoute}
+              onBackHome={() => handleNavigate('home')}
+              onOpenQuote={handleOpenQuote}
+            />
+          )}
+        </main>
 
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenQuote={() => handleOpenQuote('tank-calibration')}
-      />
+        <Footer
+          onNavigate={handleNavigate}
+          onOpenQuote={() => handleOpenQuote('tank-calibration')}
+        />
 
-      <QuoteModal
-        isOpen={quoteOpen}
-        initialDivision={quoteDivision}
-        onClose={() => setQuoteOpen(false)}
-      />
+        <QuoteModal
+          isOpen={quoteOpen}
+          initialDivision={quoteDivision}
+          onClose={() => setQuoteOpen(false)}
+        />
       </div>
     </>
   );
