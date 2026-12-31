@@ -1,8 +1,11 @@
 {
-  "name": "Al-Dhafer International Enterprise MCP Server",
+  "name": "aldhaferinternational-mcp",
   "version": "1.0.0",
-  "description": "Enterprise engineering metadata and metrology data access for Al-Dhafer International.",
-  "endpoints": {
-    "api": "https://aldhaferinternational.com/api"
+  "description": "MCP server card for Al-Dhafer International for Investment & Development LLC.",
+  "endpoint": "https://aldhaferinternational.com/mcp",
+  "capabilities": {
+    "tools": {},
+    "resources": {},
+    "prompts": {}
   }
 }
