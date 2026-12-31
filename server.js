@@ -10,16 +10,36 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const distDir = path.join(__dirname, 'dist');
 
-// 1. Serve real static files (robots.txt, sitemap.xml, llms.txt, assets, etc.)
+app.get('/.well-known/mcp/server-card.json', (_req, res) => {
+  const cardPath = path.join(distDir, '.well-known', 'mcp', 'server-card.json');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.type('application/json');
+  if (fs.existsSync(cardPath)) {
+    return res.sendFile(cardPath);
+  }
+  return res.status(200).json({
+    name: 'aldhaferinternational-mcp',
+    version: '1.0.0',
+    description: 'MCP server card for Al-Dhafer International for Investment & Development LLC.',
+    endpoint: 'https://aldhaferinternational.com/mcp',
+    capabilities: {
+      tools: {},
+      resources: {},
+      prompts: {},
+    },
+  });
+});
+
 app.use(express.static(distDir, { fallthrough: true }));
 
-// 2. Allowlist real client-side routes (adjust to match your app's routes)
 const spaRoutes = new Set([
   '/',
   '/about',
-  '/services',
   '/products',
-  '/projects',
+  '/tank-calibration',
+  '/civil-water',
+  '/advisory-trading',
+  '/digital-tools',
   '/contact',
 ]);
 
@@ -31,7 +51,6 @@ app.get('*', (req, res, next) => {
   return res.sendFile(path.join(distDir, 'index.html'));
 });
 
-// 3. Return a real 404 for everything else
 app.use((_req, res) => {
   const custom404 = path.join(distDir, '404.html');
   res.status(404);
