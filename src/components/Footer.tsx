@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
             </div>
           </div>
 
-          {/* Col 2: Essential Links (Real <a> tags) */}
+          {/* Col 2: Essential Links (Real <a> tags with crawlable URLs) */}
           <div className="lg:col-span-3">
             <h3 className="font-[family-name:var(--font-display)] text-sm font-bold text-[#1F2933] mb-4">
               Quick Links
@@ -137,19 +137,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a
-                  href="#about"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('about');
                   }}
                   className="text-[#4B5563] hover:text-[#0F3D68] transition-colors cursor-pointer"
                 >
-                  Who We Are
+                  About Us
                 </a>
               </li>
               <li>
                 <a
-                  href="#about-leadership"
+                  href="/about#company-leadership"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('about', 'company-leadership');
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               </li>
               <li>
                 <a
-                  href="#products"
+                  href="/products"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('products');
@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               </li>
               <li>
                 <a
-                  href="#services"
+                  href="/#our-services"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'our-services');
@@ -185,7 +185,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               </li>
               <li>
                 <a
-                  href="#digital-tools"
+                  href="/digital-tools"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('digital-tools');
@@ -197,7 +197,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('contact');
@@ -205,6 +205,30 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
                   className="text-[#4B5563] hover:text-[#0F3D68] transition-colors cursor-pointer"
                 >
                   Contact Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('terms');
+                  }}
+                  className="text-[#4B5563] hover:text-[#0F3D68] transition-colors cursor-pointer"
+                >
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/privacy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('privacy');
+                  }}
+                  className="text-[#4B5563] hover:text-[#0F3D68] transition-colors cursor-pointer"
+                >
+                  Privacy Policy
                 </a>
               </li>
               <li>
@@ -290,11 +314,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
         </div>
 
         {/* Bottom Legal & Location Strip */}
-        <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#4B5563]">
+        <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4B5563]">
           <p>© 2026 Al-Dhafer International for Investment &amp; Development LLC (formerly Al-Dhafer Trading &amp; Construction Est., est. 2011). All rights reserved.</p>
-          <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#4B5563]">
-            Muscat · Oman · GCC Operations
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('terms');
+              }}
+              className="hover:text-[#0F3D68] hover:underline transition-colors"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('privacy');
+              }}
+              className="hover:text-[#0F3D68] hover:underline transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#4B5563]">
+              Muscat · Oman · GCC Operations
+            </span>
+          </div>
         </div>
       </div>
     </footer>
