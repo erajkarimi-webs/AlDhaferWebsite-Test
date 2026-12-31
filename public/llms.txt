@@ -1,16 +1,20 @@
 # Al-Dhafer International for Investment & Development LLC
-Muscat, Sultanate of Oman
 
-## Overview
-Multi-disciplinary engineering, water and wastewater infrastructure, ATEX 3D laser tank calibration, Automatic Tank Gauging (ATGs), turnkey industrial EPC (petrochemicals, coal-to-gas, glaze powder plants), Blue Horizon International Group JV, SahraKav geophysical JV, and AI digital twins across Oman and the GCC.
+> Muscat-based engineering, 3D laser tank calibration, Automatic Tank Gauging (ATGs), water & wastewater infrastructure, EPC execution, and custom engineering software across Oman and the GCC.
 
-## Core Divisions
-1. Tank Calibration & ATG (DOVER FS 3DLS, 99.95% accuracy, ATEX Zone 0)
-2. Civil & Water Resources Engineering (Hydrology, flood modeling, desalination, solar WWTP, Blue Horizon JV)
-3. Feasibility Studies, Energy Nexus & Commodity Trading (WEFE Nexus, PSH, petrochemical trading, technical training)
-4. Industrial & Petrochemical Trading (OEM metrology supply, EN590, bitumen, sulfur, urea)
+## Core Pages
+- [Home](https://aldhaferinternational.com/): Overview of services, sector credibility, and proposals.
+- [About Us](https://aldhaferinternational.com/about): Company history since 2011, leadership, and partnerships.
+- [Products](https://aldhaferinternational.com/products): ATG probes, consoles, decentralized wastewater systems, and software.
+- [Digital Tools](https://aldhaferinternational.com/digital-tools): Engineering web apps and digital twin platforms.
+- [Contact](https://aldhaferinternational.com/contact): Muscat headquarters address, phone, and inquiry channels.
 
-## Headquarters
-Al Hail North St., Seeb, Muscat, Sultanate of Oman (Postal Code 121)
-Email: info@aldhaferinternational.com
-Tel: +968-91175743
+## Divisions
+- [3D Laser Tank Calibration & ATG](https://aldhaferinternational.com/tank-calibration): Non-intrusive ATEX Zone 0 calibration and gauging audits.
+- [Civil & Water Resources](https://aldhaferinternational.com/civil-water): Hydrology, flood modeling, dams, and water infrastructure.
+- [Advisory & Trading](https://aldhaferinternational.com/advisory-trading): Feasibility studies, EPC advisory, and industrial trade.
+
+## Legal & Alternates
+- [Terms of Service](https://aldhaferinternational.com/terms.html): Commercial terms and governing notice.
+- [Privacy Policy](https://aldhaferinternational.com/privacy.html): Inquiry data handling and contact details.
+- [Homepage Markdown](https://aldhaferinternational.com/index.md): Low-token Markdown representation of the homepage.
