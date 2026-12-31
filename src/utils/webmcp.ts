@@ -1,3 +1,5 @@
+import type { PageRoute } from '../data/companyData';
+
 export interface WebMcpToolDefinition {
   name: string;
   description: string;
@@ -10,6 +12,17 @@ type ModelContextLike = {
   unregisterTool?: (name: string) => unknown;
 };
 
+const VALID_ROUTES: ReadonlySet<PageRoute> = new Set<PageRoute>([
+  'home',
+  'about',
+  'products',
+  'tank-calibration',
+  'civil-water',
+  'advisory-trading',
+  'digital-tools',
+  'contact',
+]);
+
 function getModelContext(): ModelContextLike | undefined {
   if (typeof window === 'undefined') return undefined;
   const docCtx = (document as unknown as { modelContext?: ModelContextLike }).modelContext;
@@ -20,7 +33,7 @@ function getModelContext(): ModelContextLike | undefined {
 }
 
 export function registerCompanyWebMcpTools(
-  onNavigate: (route: 'home' | 'about' | 'products' | 'digital-tools' | 'contact' | 'terms' | 'privacy', sectionId?: string) => void,
+  onNavigate: (route: PageRoute, sectionId?: string) => void,
   onOpenQuote: () => void,
 ): () => void {
   const ctx = getModelContext();
@@ -53,13 +66,23 @@ export function registerCompanyWebMcpTools(
     {
       name: 'navigate_site_section',
       description:
-        'Navigates to an Al-Dhafer International page (home, about, products, digital-tools, contact, terms, privacy) or opens the proposal quote modal.',
+        'Navigates to an Al-Dhafer International page or opens the proposal quote modal.',
       inputSchema: {
         type: 'object',
         properties: {
           route: {
             type: 'string',
-            enum: ['home', 'about', 'products', 'digital-tools', 'contact', 'terms', 'privacy', 'quote'],
+            enum: [
+              'home',
+              'about',
+              'products',
+              'tank-calibration',
+              'civil-water',
+              'advisory-trading',
+              'digital-tools',
+              'contact',
+              'quote',
+            ],
           },
           sectionId: { type: 'string' },
         },
@@ -72,16 +95,15 @@ export function registerCompanyWebMcpTools(
           onOpenQuote();
           return { status: 'opened_quote_modal' };
         }
-        const validRoute = route as
-          | 'home'
-          | 'about'
-          | 'products'
-          | 'digital-tools'
-          | 'contact'
-          | 'terms'
-          | 'privacy';
-        onNavigate(validRoute, typeof input.sectionId === 'string' ? input.sectionId : undefined);
-        return { status: 'navigated', route: validRoute };
+        const safeRoute: PageRoute = VALID_ROUTES.has(route as PageRoute)
+          ? (route as PageRoute)
+          : 'home';
+        const sectionId =
+          typeof input.sectionId === 'string' && input.sectionId.trim()
+            ? input.sectionId.trim()
+            : undefined;
+        onNavigate(safeRoute, sectionId);
+        return { status: 'navigated', route: safeRoute };
       },
     },
   ];
