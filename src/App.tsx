@@ -17,6 +17,7 @@ import { TrustedBySection } from './components/TrustedBySection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { PageRoute } from './data/companyData';
 import { ServiceDivision } from './utils/inquiryLogic';
+import { registerCompanyWebMcpTools } from './utils/webmcp';
 
 const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
@@ -76,21 +77,26 @@ export default function App() {
   }, [activeRoute]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      const hash = window.location.hash.replace('#', '') as PageRoute;
-      if (PAGE_META[hash]) {
-        setActiveRoute(hash);
+    const syncRoute = () => {
+      const pathRoute = window.location.pathname.replace(/^\/+|\/+$/g, '') as PageRoute;
+      const hashRoute = window.location.hash.replace('#', '') as PageRoute;
+      if (PAGE_META[pathRoute]) {
+        setActiveRoute(pathRoute);
+      } else if (PAGE_META[hashRoute]) {
+        setActiveRoute(hashRoute);
       } else {
         setActiveRoute('home');
       }
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
   const handleNavigate = (route: PageRoute, sectionId?: string) => {
     setActiveRoute(route);
-    window.history.pushState({ route }, '', `#${route}`);
+    const nextUrl = route === 'home' ? '/' : `/${route}`;
+    window.history.pushState({ route }, '', sectionId ? `${nextUrl}#${sectionId}` : nextUrl);
     if (sectionId) {
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);
@@ -114,6 +120,12 @@ export default function App() {
     setQuoteDivision(division);
     setQuoteOpen(true);
   };
+
+  useEffect(() => {
+    return registerCompanyWebMcpTools(handleNavigate, () =>
+      handleOpenQuote('tank-calibration'),
+    );
+  }, []);
 
   return (
     <>
